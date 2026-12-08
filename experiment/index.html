@@ -1,4 +1,3 @@
-
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -24,29 +23,28 @@ html, body {
 /* HEADER */
 .header {
     width: 100%;
-    min-height: 105px;
+    height: 105px;
     display: flex;
     align-items: center;
-    padding: 15px 35px;
+    padding: 0 35px;
     border-bottom: 8px solid #f47721;
-    gap: 35px;
 }
 
 .menu {
     font-size: 32px;
     color: #777;
     cursor: pointer;
-    margin-right: 15px;
+    margin-right: 55px;
 }
 
 .logo {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
 .logo-icon {
-    font-size: 42px;
+    font-size: 45px;
 }
 
 .logo-text {
@@ -69,7 +67,7 @@ html, body {
 /* BREADCRUMB */
 .breadcrumb {
     width: 100%;
-    padding: 35px 30px;
+    padding: 35px 25px;
     font-size: 27px;
     color: #5388a5;
 }
@@ -88,16 +86,16 @@ html, body {
 
 /* SIDEBAR */
 .sidebar {
-    width: 220px;
-    min-width: 220px;
+    width: 195px;
+    min-width: 195px;
     border-right: 1px solid #ddd;
-    padding: 15px 0;
+    padding: 14px 0;
     transition: 0.3s;
 }
 
 .sidebar a {
     display: block;
-    padding: 15px 28px;
+    padding: 14px 28px;
     text-decoration: none;
     color: #526779;
     font-size: 21px;
@@ -113,7 +111,6 @@ html, body {
 /* CONTENT */
 .content {
     flex: 1;
-    width: 100%;
     min-width: 0;
     padding: 55px 35px;
 }
@@ -164,8 +161,18 @@ html, body {
     background: #d96116;
 }
 
-/* RESPONSIVE */
+/* CONTENT SECTIONS */
+.page-section {
+    display: none;
+}
+
+.page-section.active {
+    display: block;
+}
+
+/* MOBILE RESPONSIVE */
 @media(max-width: 700px) {
+
     .header {
         height: 85px;
         padding: 10px 15px;
@@ -173,6 +180,7 @@ html, body {
 
     .menu {
         font-size: 27px;
+        margin-right: 20px;
     }
 
     .logo-text {
@@ -180,17 +188,17 @@ html, body {
     }
 
     .breadcrumb {
-        font-size: 17px;
+        font-size: 16px;
         padding: 25px 15px;
     }
 
     .sidebar {
-        width: 135px;
-        min-width: 135px;
+        width: 125px;
+        min-width: 125px;
     }
 
     .sidebar a {
-        font-size: 15px;
+        font-size: 14px;
         padding: 13px 12px;
     }
 
@@ -200,6 +208,10 @@ html, body {
 
     .content h1 {
         font-size: 23px;
+    }
+
+    .content h2 {
+        font-size: 19px;
     }
 
     .content p {
@@ -214,17 +226,20 @@ html, body {
 <!-- HEADER -->
 <header class="header">
 
-    <div class="menu">☰</div>
+    <div class="menu" onclick="toggleSidebar()">☰</div>
 
     <div class="logo">
+
         <div class="logo-icon">🧪</div>
 
         <div>
             <div class="logo-text">
                 Virtual <span>Labs</span>
             </div>
+
             <small>An Educational Virtual Laboratory</small>
         </div>
+
     </div>
 
 </header>
@@ -242,27 +257,33 @@ html, body {
 <div class="container">
 
     <!-- SIDEBAR -->
-    <nav class="sidebar">
+    <nav class="sidebar" id="sidebar">
 
-        <a href="#aim" class="active">Aim</a>
-        <a href="./theory.md">Theory</a>
-        <a href="./pretest.json">Pretest</a>
-        <a href="./procedure.md">Procedure</a>
+        <a onclick="showPage('aim',this)" class="active">Aim</a>
 
-        <a href="./simulation/lab.html">Simulation</a>
+        <a onclick="showPage('theory',this)">Theory</a>
 
-        <a href="./posttest.json">Posttest</a>
-        <a href="./references.md">References</a>
-        <a href="#feedback">Feedback</a>
+        <a onclick="showPage('pretest',this)">Pretest</a>
+
+        <a onclick="showPage('procedure',this)">Procedure</a>
+
+        <a onclick="showPage('simulation',this)">Simulation</a>
+
+        <a onclick="showPage('posttest',this)">Posttest</a>
+
+        <a onclick="showPage('references',this)">References</a>
+
+        <a onclick="showPage('feedback',this)">Feedback</a>
 
     </nav>
 
     <!-- CONTENT -->
     <main class="content">
 
-        <h1>Chromatic Dispersion and PMD Effects</h1>
+        <!-- AIM -->
+        <section id="aim" class="page-section active">
 
-        <section id="aim">
+            <h1>Chromatic Dispersion and PMD Effects</h1>
 
             <h2>Aim</h2>
 
@@ -286,25 +307,178 @@ html, body {
                 and transmission performance.
             </p>
 
+        </section>
+
+        <!-- THEORY -->
+        <section id="theory" class="page-section">
+
+            <h1>Theory</h1>
+
+            <h2>Chromatic Dispersion</h2>
+
+            <p>
+                Chromatic dispersion occurs when different wavelength
+                components of an optical pulse travel at different
+                velocities through an optical fiber.
+            </p>
+
+            <h2>Polarization Mode Dispersion</h2>
+
+            <p>
+                Polarization Mode Dispersion (PMD) occurs because
+                different polarization components of an optical signal
+                can travel at different group velocities in a fiber.
+            </p>
+
+            <h2>Effects</h2>
+
+            <ul>
+                <li>Pulse broadening</li>
+                <li>Signal distortion</li>
+                <li>Inter-symbol interference</li>
+                <li>Reduction in transmission quality</li>
+            </ul>
+
+        </section>
+
+        <!-- PRETEST -->
+        <section id="pretest" class="page-section">
+
+            <h1>Pretest</h1>
+
+            <h2>Test Your Knowledge</h2>
+
+            <p>
+                1. What is chromatic dispersion?
+            </p>
+
+            <p>
+                2. What does PMD stand for?
+            </p>
+
+            <p>
+                3. What is the main effect of dispersion on an optical pulse?
+            </p>
+
+        </section>
+
+        <!-- PROCEDURE -->
+        <section id="procedure" class="page-section">
+
+            <h1>Procedure</h1>
+
+            <h2>Experimental Steps</h2>
+
+            <ul>
+                <li>Open the simulation interface.</li>
+                <li>Configure the optical fiber parameters.</li>
+                <li>Set the chromatic dispersion value.</li>
+                <li>Set the PMD value.</li>
+                <li>Observe the transmitted optical signal.</li>
+                <li>Analyze the output waveform.</li>
+            </ul>
+
+        </section>
+
+        <!-- SIMULATION -->
+        <section id="simulation" class="page-section">
+
+            <h1>Simulation</h1>
+
+            <h2>Chromatic Dispersion and PMD Simulation</h2>
+
+            <p>
+                Click the button below to open the interactive
+                optical fiber simulation.
+            </p>
+
             <a href="./simulation/lab.html"
                class="simulation-button">
-                Open Simulation →
+                Start Simulation →
             </a>
 
         </section>
 
-        <section id="feedback">
-            <h2>Feedback</h2>
+        <!-- POSTTEST -->
+        <section id="posttest" class="page-section">
+
+            <h1>Posttest</h1>
+
+            <h2>Evaluate Your Understanding</h2>
+
             <p>
-                Explore the experiment and provide your feedback.
+                Answer the questions after completing the experiment.
             </p>
+
+        </section>
+
+        <!-- REFERENCES -->
+        <section id="references" class="page-section">
+
+            <h1>References</h1>
+
+            <h2>Study Materials</h2>
+
+            <ul>
+                <li>Optical Fiber Communications</li>
+                <li>Fundamentals of Photonics</li>
+                <li>Optical Communication Systems</li>
+            </ul>
+
+        </section>
+
+        <!-- FEEDBACK -->
+        <section id="feedback" class="page-section">
+
+            <h1>Feedback</h1>
+
+            <h2>Experiment Feedback</h2>
+
+            <p>
+                Thank you for using this Virtual Lab experiment.
+            </p>
+
         </section>
 
     </main>
 
 </div>
 
+<script>
+
+/* SIDEBAR NAVIGATION */
+
+function showPage(pageId, element) {
+
+    document.querySelectorAll('.page-section').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.querySelectorAll('.sidebar a').forEach(link => {
+        link.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+
+    element.classList.add('active');
+}
+
+/* SIDEBAR TOGGLE */
+
+function toggleSidebar() {
+
+    const sidebar = document.getElementById('sidebar');
+
+    if (sidebar.style.display === 'none') {
+        sidebar.style.display = 'block';
+    } else {
+        sidebar.style.display = 'none';
+    }
+
+}
+
+</script>
+
 </body>
 </html>
-
 
