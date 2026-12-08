@@ -1,5 +1,4 @@
 
-<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -14,37 +13,40 @@
     box-sizing: border-box;
 }
 
-body {
+html, body {
+    width: 100%;
+    min-height: 100%;
     font-family: Arial, Helvetica, sans-serif;
-    background: #fff;
     color: #333;
+    background: #fff;
 }
 
 /* HEADER */
-
 .header {
-    height: 105px;
+    width: 100%;
+    min-height: 105px;
     display: flex;
     align-items: center;
-    padding: 0 30px;
+    padding: 15px 35px;
     border-bottom: 8px solid #f47721;
+    gap: 35px;
 }
 
 .menu {
     font-size: 32px;
     color: #777;
     cursor: pointer;
-    margin-right: 55px;
+    margin-right: 15px;
 }
 
 .logo {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
 }
 
 .logo-icon {
-    font-size: 45px;
+    font-size: 42px;
 }
 
 .logo-text {
@@ -61,14 +63,13 @@ body {
     display: block;
     font-size: 10px;
     color: #777;
-    text-align: center;
     margin-top: 5px;
 }
 
 /* BREADCRUMB */
-
 .breadcrumb {
-    padding: 35px 0 25px;
+    width: 100%;
+    padding: 35px 30px;
     font-size: 27px;
     color: #5388a5;
 }
@@ -79,17 +80,16 @@ body {
 }
 
 /* MAIN LAYOUT */
-
 .container {
     display: flex;
+    width: 100%;
     min-height: calc(100vh - 180px);
 }
 
 /* SIDEBAR */
-
 .sidebar {
-    width: 195px;
-    min-width: 195px;
+    width: 220px;
+    min-width: 220px;
     border-right: 1px solid #ddd;
     padding: 15px 0;
     transition: 0.3s;
@@ -97,7 +97,7 @@ body {
 
 .sidebar a {
     display: block;
-    padding: 14px 28px;
+    padding: 15px 28px;
     text-decoration: none;
     color: #526779;
     font-size: 21px;
@@ -111,11 +111,11 @@ body {
 }
 
 /* CONTENT */
-
 .content {
     flex: 1;
-    padding: 65px 35px;
+    width: 100%;
     min-width: 0;
+    padding: 55px 35px;
 }
 
 .content h1 {
@@ -132,6 +132,8 @@ body {
     font-weight: 400;
     margin-top: 25px;
     color: #333;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
 }
 
 .content p {
@@ -147,7 +149,6 @@ body {
 }
 
 /* SIMULATION BUTTON */
-
 .simulation-button {
     display: inline-block;
     margin-top: 25px;
@@ -164,19 +165,23 @@ body {
 }
 
 /* RESPONSIVE */
-
 @media(max-width: 700px) {
     .header {
         height: 85px;
+        padding: 10px 15px;
     }
 
     .menu {
-        margin-right: 25px;
+        font-size: 27px;
+    }
+
+    .logo-text {
+        font-size: 23px;
     }
 
     .breadcrumb {
         font-size: 17px;
-        padding: 25px 10px;
+        padding: 25px 15px;
     }
 
     .sidebar {
@@ -197,8 +202,8 @@ body {
         font-size: 23px;
     }
 
-    .content h2 {
-        font-size: 19px;
+    .content p {
+        font-size: 15px;
     }
 }
 </style>
@@ -207,12 +212,13 @@ body {
 <body>
 
 <!-- HEADER -->
-
 <header class="header">
-    <div class="menu" onclick="toggleSidebar()">☰</div>
+
+    <div class="menu">☰</div>
 
     <div class="logo">
         <div class="logo-icon">🧪</div>
+
         <div>
             <div class="logo-text">
                 Virtual <span>Labs</span>
@@ -220,182 +226,85 @@ body {
             <small>An Educational Virtual Laboratory</small>
         </div>
     </div>
+
 </header>
 
 <!-- BREADCRUMB -->
-
 <div class="breadcrumb">
-    Physical Sciences <span>❯</span>
-    Optical Communication <span>❯</span>
+    Physical Sciences
+    <span>❯</span>
+    Optical Communication
+    <span>❯</span>
     Experiments
 </div>
 
-<!-- MAIN PAGE -->
-
+<!-- MAIN CONTAINER -->
 <div class="container">
 
     <!-- SIDEBAR -->
+    <nav class="sidebar">
 
-    <nav class="sidebar" id="sidebar">
+        <a href="#aim" class="active">Aim</a>
+        <a href="./theory.md">Theory</a>
+        <a href="./pretest.json">Pretest</a>
+        <a href="./procedure.md">Procedure</a>
 
-        <a class="active" onclick="showPage('aim',this)">Aim</a>
+        <a href="./simulation/lab.html">Simulation</a>
 
-        <a onclick="showPage('theory',this)">Theory</a>
-
-        <a onclick="showPage('pretest',this)">Pretest</a>
-
-        <a onclick="showPage('procedure',this)">Procedure</a>
-
-        <a onclick="showPage('simulation',this)">Simulation</a>
-
-        <a onclick="showPage('posttest',this)">Posttest</a>
-
-        <a onclick="showPage('references',this)">References</a>
-
-        <a onclick="showPage('feedback',this)">Feedback</a>
+        <a href="./posttest.json">Posttest</a>
+        <a href="./references.md">References</a>
+        <a href="#feedback">Feedback</a>
 
     </nav>
 
-    <!-- MAIN CONTENT -->
-
-    <main class="content" id="content">
+    <!-- CONTENT -->
+    <main class="content">
 
         <h1>Chromatic Dispersion and PMD Effects</h1>
 
-        <h2>Aim</h2>
+        <section id="aim">
 
-        <p>
-        To study the effects of chromatic dispersion and
-        polarization mode dispersion (PMD) on optical signals
-        transmitted through optical fiber communication systems.
-        </p>
+            <h2>Aim</h2>
+
+            <p>
+                To study the effects of chromatic dispersion and
+                polarization mode dispersion (PMD) on optical signals
+                transmitted through optical fiber communication systems.
+            </p>
+
+            <h2>About the Experiment</h2>
+
+            <p>
+                This experiment demonstrates the effects of chromatic
+                dispersion and polarization mode dispersion in optical
+                fiber communication systems.
+            </p>
+
+            <p>
+                Students can explore the behavior of optical signals
+                and understand how dispersion affects signal quality
+                and transmission performance.
+            </p>
+
+            <a href="./simulation/lab.html"
+               class="simulation-button">
+                Open Simulation →
+            </a>
+
+        </section>
+
+        <section id="feedback">
+            <h2>Feedback</h2>
+            <p>
+                Explore the experiment and provide your feedback.
+            </p>
+        </section>
 
     </main>
 
 </div>
 
-<script>
-
-const pages = {
-
-aim: `
-<h1>Chromatic Dispersion and PMD Effects</h1>
-<h2>Aim</h2>
-<p>
-To study the effects of chromatic dispersion and polarization
-mode dispersion (PMD) on optical signals transmitted through
-optical fiber communication systems.
-</p>
-`,
-
-theory: `
-<h1>Chromatic Dispersion and PMD Effects</h1>
-<h2>Theory</h2>
-<p>
-Chromatic dispersion occurs because different wavelength
-components of an optical signal travel at different velocities
-through an optical fiber.
-</p>
-<p>
-Polarization Mode Dispersion (PMD) occurs because different
-polarization modes travel at different speeds in the fiber.
-These effects cause pulse broadening and signal distortion.
-</p>
-`,
-
-pretest: `
-<h1>Pretest</h1>
-<h2>Test Your Knowledge</h2>
-<p>1. What is chromatic dispersion?</p>
-<p>2. What is polarization mode dispersion?</p>
-<p>3. What causes pulse broadening in optical fibers?</p>
-`,
-
-procedure: `
-<h1>Procedure</h1>
-<h2>Experimental Procedure</h2>
-<ul>
-<li>Open the optical fiber simulation.</li>
-<li>Set the input optical signal parameters.</li>
-<li>Adjust the chromatic dispersion value.</li>
-<li>Observe the output optical pulse.</li>
-<li>Change the PMD parameter.</li>
-<li>Compare the output signals.</li>
-</ul>
-`,
-
-simulation: `
-<h1>Simulation</h1>
-<h2>Virtual Experiment</h2>
-<p>
-Click below to open the interactive Chromatic Dispersion
-and PMD Effects simulation.
-</p>
-<a class="simulation-button"
-href="./experiment/simulation/lab.html">
-Start Simulation
-</a>
-`,
-
-posttest: `
-<h1>Posttest</h1>
-<h2>Test Your Understanding</h2>
-<p>1. Explain chromatic dispersion.</p>
-<p>2. How does PMD affect optical transmission?</p>
-<p>3. How can dispersion be minimized?</p>
-`,
-
-references: `
-<h1>References</h1>
-<h2>Reference Materials</h2>
-<ul>
-<li>Optical Fiber Communications textbooks.</li>
-<li>Optical Fiber Communication research papers.</li>
-<li>Virtual Labs learning resources.</li>
-</ul>
-`,
-
-feedback: `
-<h1>Feedback</h1>
-<h2>Share Your Feedback</h2>
-<p>
-Your feedback is valuable for improving this virtual experiment.
-</p>
-<textarea id="feedbackText"
-placeholder="Enter your feedback here..."
-style="width:100%;height:120px;margin-top:20px;padding:12px;">
-</textarea>
-<br>
-<button class="simulation-button"
-onclick="alert('Thank you for your feedback!')">
-Submit
-</button>
-`
-
-};
-
-function showPage(page, element) {
-
-    document.getElementById("content").innerHTML = pages[page];
-
-    document.querySelectorAll(".sidebar a").forEach(link => {
-        link.classList.remove("active");
-    });
-
-    element.classList.add("active");
-}
-
-function toggleSidebar() {
-
-    const sidebar = document.getElementById("sidebar");
-
-    sidebar.style.display =
-        sidebar.style.display === "none" ? "block" : "none";
-
-}
-
-</script>
-
 </body>
 </html>
+
 
