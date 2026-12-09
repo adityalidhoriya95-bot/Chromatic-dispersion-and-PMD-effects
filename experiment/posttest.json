@@ -1,89 +1,175 @@
+
 {
   "version": 2.0,
   "questions": [
     {
-      "question": "For D = 17 ps/(nm·km), L = 50 km and Δλ = 0.1 nm, what is the chromatic dispersion broadening?",
+      "question": "What is the relationship between group velocity and chromatic dispersion?",
       "answers": {
-        "a": "8.5 ps",
-        "b": "85 ps",
-        "c": "850 ps",
-        "d": "8500 ps"
+        "a": "Group velocity is constant for all wavelengths",
+        "b": "Group velocity changes with wavelength",
+        "c": "Group velocity depends only on optical power",
+        "d": "Group velocity is always zero"
       },
       "explanations": {
-        "a": "Incorrect.",
-        "b": "Correct. 17 × 50 × 0.1 = 85 ps.",
-        "c": "Incorrect.",
-        "d": "Incorrect."
+        "a": "Incorrect. In a dispersive medium, group velocity can vary with wavelength.",
+        "b": "Correct. Group velocity changes with wavelength, causing different wavelength components to travel at different speeds and resulting in pulse broadening.",
+        "c": "Incorrect. Group velocity is related to the frequency dependence of the propagation characteristics, not only optical power.",
+        "d": "Incorrect. Group velocity is not zero during normal light propagation."
       },
       "correctAnswer": "b",
       "difficulty": "intermediate"
     },
     {
-      "question": "PMD-induced broadening grows with fiber length L as:",
+      "question": "Which phenomenon is responsible for pulse spreading in an optical fiber?",
       "answers": {
-        "a": "L",
-        "b": "L squared",
-        "c": "√L",
-        "d": "1/L"
+        "a": "Dispersion",
+        "b": "Reflection",
+        "c": "Amplification",
+        "d": "Detection"
       },
       "explanations": {
-        "a": "Incorrect. This is how chromatic dispersion grows.",
-        "b": "Incorrect.",
-        "c": "Correct. PMD is random, so it grows with the square root of length.",
-        "d": "Incorrect."
+        "a": "Correct. Dispersion causes different components of an optical pulse to travel at different velocities, resulting in pulse spreading over time.",
+        "b": "Incorrect. Reflection is the bouncing back of light at an interface.",
+        "c": "Incorrect. Amplification increases optical signal power.",
+        "d": "Incorrect. Detection converts an optical signal into an electrical signal."
       },
-      "correctAnswer": "c",
-      "difficulty": "intermediate"
+      "correctAnswer": "a",
+      "difficulty": "beginner"
     },
     {
-      "question": "What is the bit period at a data rate of 100 Gb/s?",
+      "question": "What is the meaning of birefringence in optical fibers?",
       "answers": {
-        "a": "1 ps",
-        "b": "10 ps",
-        "c": "100 ps",
-        "d": "1 ns"
+        "a": "Equal refractive index in all directions",
+        "b": "Different refractive indices for different polarization directions",
+        "c": "Complete absorption of light",
+        "d": "Reduction in optical frequency"
       },
       "explanations": {
-        "a": "Incorrect.",
-        "b": "Correct. T = 1/B = 1/(100 × 10^9) s = 10 ps.",
-        "c": "Incorrect.",
-        "d": "Incorrect."
-      },
-      "correctAnswer": "b",
-      "difficulty": "intermediate"
-    },
-    {
-      "question": "Standard single-mode fiber has approximately zero chromatic dispersion near:",
-      "answers": {
-        "a": "850 nm",
-        "b": "1310 nm",
-        "c": "1550 nm",
-        "d": "1625 nm"
-      },
-      "explanations": {
-        "a": "Incorrect.",
-        "b": "Correct.",
-        "c": "Incorrect. Dispersion is about 17 ps/(nm·km) here.",
-        "d": "Incorrect."
+        "a": "Incorrect. Equal refractive indices in all directions describe an isotropic medium.",
+        "b": "Correct. Birefringence occurs when light experiences different refractive indices depending on its polarization direction. It is a major cause of PMD.",
+        "c": "Incorrect. Complete absorption means that optical energy is absorbed by the material.",
+        "d": "Incorrect. Birefringence does not mean reduction in optical frequency."
       },
       "correctAnswer": "b",
       "difficulty": "beginner"
     },
     {
-      "question": "What happens to dispersion tolerance when the data rate is increased?",
+      "question": "Which factor can increase polarization mode dispersion in an optical fiber?",
       "answers": {
-        "a": "It increases",
-        "b": "It stays the same",
-        "c": "It decreases",
-        "d": "It becomes infinite"
+        "a": "Mechanical stress",
+        "b": "Perfect fiber symmetry",
+        "c": "Absence of birefringence",
+        "d": "Zero polarization delay"
       },
       "explanations": {
-        "a": "Incorrect.",
-        "b": "Incorrect.",
-        "c": "Correct. The bit period gets shorter, so less pulse spreading can be tolerated.",
-        "d": "Incorrect."
+        "a": "Correct. Mechanical stress can change the refractive properties of the fiber and increase birefringence, causing different polarization modes to travel at different speeds.",
+        "b": "Incorrect. Perfect symmetry generally reduces polarization-dependent differences.",
+        "c": "Incorrect. Absence of birefringence reduces the main mechanism responsible for PMD.",
+        "d": "Incorrect. Zero polarization delay means there is no differential delay."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What is Differential Group Delay (DGD)?",
+      "answers": {
+        "a": "Difference in optical power",
+        "b": "Difference in arrival times of two polarization modes",
+        "c": "Difference in fiber diameter",
+        "d": "Difference in signal frequency"
+      },
+      "explanations": {
+        "a": "Incorrect. Optical power represents the strength of the light signal.",
+        "b": "Correct. DGD is the time difference between two principal polarization modes travelling through an optical fiber. It is an important parameter used to characterize PMD.",
+        "c": "Incorrect. Fiber diameter is a physical dimension of the optical fiber.",
+        "d": "Incorrect. DGD measures a time delay, not a frequency difference."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which type of fiber is generally not affected by modal dispersion?",
+      "answers": {
+        "a": "Multimode step-index fiber",
+        "b": "Multimode graded-index fiber",
+        "c": "Single-mode fiber",
+        "d": "Plastic multimode fiber"
+      },
+      "explanations": {
+        "a": "Incorrect. Multimode step-index fiber experiences modal dispersion because different modes travel along different paths.",
+        "b": "Incorrect. Graded-index fiber reduces modal dispersion but does not completely eliminate it.",
+        "c": "Correct. Single-mode fiber supports only one spatial propagation mode, so intermodal dispersion is practically eliminated.",
+        "d": "Incorrect. Plastic multimode fiber can experience modal dispersion."
       },
       "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is the main purpose of dispersion compensation?",
+      "answers": {
+        "a": "To increase fiber attenuation",
+        "b": "To reduce pulse broadening",
+        "c": "To increase signal reflection",
+        "d": "To absorb optical signals"
+      },
+      "explanations": {
+        "a": "Incorrect. Increasing attenuation weakens the optical signal.",
+        "b": "Correct. Dispersion compensation reduces accumulated pulse spreading and helps maintain signal quality during long-distance optical communication.",
+        "c": "Incorrect. Increasing reflection does not compensate for dispersion.",
+        "d": "Incorrect. Absorbing optical signals reduces transmission performance."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which mathematical expression represents chromatic pulse broadening approximately?",
+      "answers": {
+        "a": "Δτ = D × L × Δλ",
+        "b": "Δτ = D / L",
+        "c": "Δτ = L / D",
+        "d": "Δτ = D + L"
+      },
+      "explanations": {
+        "a": "Correct. Chromatic pulse broadening is approximately the product of the dispersion parameter (D), fiber length (L), and source spectral width (Δλ). The magnitude is given by Δτ = |D| × L × Δλ.",
+        "b": "Incorrect. Dividing dispersion by fiber length does not represent pulse broadening.",
+        "c": "Incorrect. Dividing fiber length by dispersion does not give the pulse broadening formula.",
+        "d": "Incorrect. Adding dispersion and fiber length does not represent the physical relationship."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Why is PMD particularly important in high-speed optical communication systems?",
+      "answers": {
+        "a": "It increases fiber diameter",
+        "b": "It causes signal distortion due to polarization-dependent delays",
+        "c": "It increases the wavelength of light",
+        "d": "It eliminates optical losses"
+      },
+      "explanations": {
+        "a": "Incorrect. PMD does not increase the physical diameter of the fiber.",
+        "b": "Correct. In high-speed systems, even small differences in arrival times between polarization modes can distort optical pulses and cause bit errors.",
+        "c": "Incorrect. PMD does not increase the wavelength of light.",
+        "d": "Incorrect. PMD does not eliminate optical losses."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Which parameter is commonly used to describe the average PMD performance of an optical fiber?",
+      "answers": {
+        "a": "dB/km",
+        "b": "ps/√km",
+        "c": "nm/km",
+        "d": "GHz/km"
+      },
+      "explanations": {
+        "a": "Incorrect. dB/km is commonly used to measure optical fiber attenuation.",
+        "b": "Correct. The PMD coefficient is commonly expressed in picoseconds per square root of kilometer (ps/√km), describing the statistical PMD performance of an optical fiber.",
+        "c": "Incorrect. nm/km is not the standard unit for the PMD coefficient.",
+        "d": "Incorrect. GHz/km is not the standard unit for the PMD coefficient."
+      },
+      "correctAnswer": "b",
       "difficulty": "intermediate"
     }
   ]

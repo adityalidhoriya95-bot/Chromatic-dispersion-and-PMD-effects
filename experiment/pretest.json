@@ -1,3 +1,4 @@
+
 {
   "version": 2.0,
   "questions": [
@@ -10,16 +11,16 @@
         "d": "dB/km"
       },
       "explanations": {
-        "a": "Incorrect.",
-        "b": "Correct. D is given in picoseconds per nanometre of spectral width per kilometre of fiber.",
-        "c": "Incorrect.",
-        "d": "Incorrect. This is the unit of attenuation."
+        "a": "Incorrect. This is not the standard unit of chromatic dispersion.",
+        "b": "Correct. Chromatic dispersion is measured in picoseconds per nanometre per kilometre of fiber.",
+        "c": "Incorrect. This is not the standard unit.",
+        "d": "Incorrect. This is the unit of optical fiber attenuation."
       },
       "correctAnswer": "b",
       "difficulty": "beginner"
     },
     {
-      "question": "What does dispersion do to a light pulse in a fiber?",
+      "question": "What does dispersion do to a light pulse in an optical fiber?",
       "answers": {
         "a": "Makes it narrower",
         "b": "Increases its amplitude",
@@ -27,16 +28,16 @@
         "d": "Changes its colour permanently"
       },
       "explanations": {
-        "a": "Incorrect.",
-        "b": "Incorrect.",
-        "c": "Correct. The pulse spreads out in time as it travels.",
-        "d": "Incorrect."
+        "a": "Incorrect. Dispersion causes pulse spreading rather than narrowing.",
+        "b": "Incorrect. Dispersion does not increase pulse amplitude.",
+        "c": "Correct. The pulse spreads out in time because different components travel at different speeds.",
+        "d": "Incorrect. Dispersion does not permanently change the colour of light."
       },
       "correctAnswer": "c",
       "difficulty": "beginner"
     },
     {
-      "question": "PMD is caused by:",
+      "question": "What is the main cause of Polarization Mode Dispersion (PMD)?",
       "answers": {
         "a": "Different wavelengths travelling at different speeds",
         "b": "Two polarization modes travelling at different speeds",
@@ -45,15 +46,15 @@
       },
       "explanations": {
         "a": "Incorrect. This describes chromatic dispersion.",
-        "b": "Correct. Fiber birefringence makes the two orthogonal modes travel at different speeds.",
-        "c": "Incorrect.",
-        "d": "Incorrect."
+        "b": "Correct. Fiber birefringence causes two orthogonal polarization modes to travel at different speeds.",
+        "c": "Incorrect. Absorption causes optical power loss.",
+        "d": "Incorrect. PMD is mainly caused by birefringence due to fiber imperfections and stress."
       },
       "correctAnswer": "b",
       "difficulty": "beginner"
     },
     {
-      "question": "What is the approximate dispersion of standard single-mode fiber at 1550 nm?",
+      "question": "What is the approximate chromatic dispersion of standard single-mode fiber at 1550 nm?",
       "answers": {
         "a": "0 ps/(nm·km)",
         "b": "1.7 ps/(nm·km)",
@@ -61,16 +62,16 @@
         "d": "170 ps/(nm·km)"
       },
       "explanations": {
-        "a": "Incorrect. Zero dispersion is near 1310 nm.",
-        "b": "Incorrect.",
-        "c": "Correct.",
-        "d": "Incorrect."
+        "a": "Incorrect. Zero dispersion is approximately near 1310 nm in standard single-mode fiber.",
+        "b": "Incorrect. This is lower than the typical value at 1550 nm.",
+        "c": "Correct. Standard single-mode fiber typically has chromatic dispersion around 17 ps/(nm·km) at 1550 nm.",
+        "d": "Incorrect. This value is much higher than the typical dispersion."
       },
       "correctAnswer": "c",
       "difficulty": "intermediate"
     },
     {
-      "question": "Pulse broadening from chromatic dispersion increases with:",
+      "question": "Pulse broadening due to chromatic dispersion increases with:",
       "answers": {
         "a": "Fiber length",
         "b": "Fiber colour",
@@ -78,13 +79,98 @@
         "d": "None of these"
       },
       "explanations": {
-        "a": "Correct. Δτ = D × L × Δλ, so it grows with length.",
-        "b": "Incorrect.",
-        "c": "Incorrect.",
-        "d": "Incorrect."
+        "a": "Correct. Pulse broadening is given by Δτ = |D| × L × Δλ, so it increases with fiber length.",
+        "b": "Incorrect. Fiber colour does not determine pulse broadening.",
+        "c": "Incorrect. Receiver size does not determine chromatic dispersion.",
+        "d": "Incorrect. Fiber length directly affects pulse broadening."
       },
       "correctAnswer": "a",
       "difficulty": "beginner"
+    },
+    {
+      "question": "Which are the two main types of chromatic dispersion?",
+      "answers": {
+        "a": "Modal and polarization dispersion",
+        "b": "Material and waveguide dispersion",
+        "c": "Reflection and absorption dispersion",
+        "d": "Attenuation and scattering dispersion"
+      },
+      "explanations": {
+        "a": "Incorrect. These are different fiber-related effects.",
+        "b": "Correct. Chromatic dispersion consists mainly of material dispersion and waveguide dispersion.",
+        "c": "Incorrect. Reflection and absorption are not the two main types of chromatic dispersion.",
+        "d": "Incorrect. Attenuation and scattering are associated with optical power loss."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is the main cause of material dispersion?",
+      "answers": {
+        "a": "Variation in refractive index with wavelength",
+        "b": "Variation in fiber length",
+        "c": "Bending of optical fiber",
+        "d": "Change in optical power"
+      },
+      "explanations": {
+        "a": "Correct. The refractive index of the fiber material changes with wavelength, causing different wavelengths to travel at different group velocities.",
+        "b": "Incorrect. Fiber length affects total pulse broadening but does not cause material dispersion.",
+        "c": "Incorrect. Bending can cause bending losses and may affect fiber properties.",
+        "d": "Incorrect. Optical power does not cause material dispersion."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Which wavelength is approximately the zero-dispersion wavelength of standard single-mode fiber?",
+      "answers": {
+        "a": "850 nm",
+        "b": "1310 nm",
+        "c": "1550 nm",
+        "d": "1625 nm"
+      },
+      "explanations": {
+        "a": "Incorrect. 850 nm is commonly associated with multimode fiber systems.",
+        "b": "Correct. Standard single-mode fiber has a zero-dispersion wavelength near 1310 nm.",
+        "c": "Incorrect. Standard single-mode fiber has significant positive dispersion near 1550 nm.",
+        "d": "Incorrect. This wavelength is not the zero-dispersion wavelength of standard single-mode fiber."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "How does PMD affect optical communication?",
+      "answers": {
+        "a": "It increases transmission speed",
+        "b": "It reduces pulse spreading",
+        "c": "It causes pulse distortion and signal degradation",
+        "d": "It eliminates attenuation"
+      },
+      "explanations": {
+        "a": "Incorrect. PMD does not increase transmission speed.",
+        "b": "Incorrect. PMD causes differential delay between polarization components.",
+        "c": "Correct. PMD causes polarization components to arrive at different times, resulting in pulse distortion and possible bit errors.",
+        "d": "Incorrect. PMD does not eliminate optical attenuation."
+      },
+      "correctAnswer": "c",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Which technique can be used to compensate for chromatic dispersion?",
+      "answers": {
+        "a": "Dispersion-compensating fiber (DCF)",
+        "b": "Optical power amplifier only",
+        "c": "Electrical switch",
+        "d": "Photodetector replacement"
+      },
+      "explanations": {
+        "a": "Correct. Dispersion-compensating fiber has opposite dispersion characteristics and can reduce accumulated chromatic dispersion.",
+        "b": "Incorrect. An optical amplifier increases signal power but does not directly compensate for dispersion.",
+        "c": "Incorrect. An electrical switch does not compensate for optical chromatic dispersion.",
+        "d": "Incorrect. Replacing a photodetector does not compensate for accumulated fiber dispersion."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
     }
   ]
 }
