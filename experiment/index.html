@@ -185,6 +185,122 @@ body {
     background: #d96116;
 }
 
+/* QUIZ STYLES */
+.quiz-question {
+    margin-top: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.question-title {
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: #222;
+}
+
+.quiz-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 15px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 17px;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.quiz-option:hover {
+    background: #f8fbfd;
+    border-color: #4d9ab9;
+}
+
+.quiz-option input[type="radio"] {
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.quiz-option.correct {
+    background-color: #e8f5e9;
+    border-color: #4caf50;
+    color: #1b5e20;
+    font-weight: bold;
+}
+
+.quiz-option.incorrect {
+    background-color: #ffebee;
+    border-color: #f44336;
+    color: #b71c1c;
+}
+
+.explanation {
+    display: none;
+    margin-top: 12px;
+    padding: 14px 18px;
+    background-color: #f4f9fb;
+    border-left: 4px solid #4d9ab9;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+}
+
+.explanation.show {
+    display: block;
+}
+
+.quiz-actions {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.quiz-btn {
+    padding: 12px 26px;
+    font-size: 17px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.submit-btn {
+    background: #f47721;
+    color: #fff;
+}
+
+.submit-btn:hover {
+    background: #d96116;
+}
+
+.reset-btn {
+    background: #e0e0e0;
+    color: #333;
+}
+
+.reset-btn:hover {
+    background: #ccc;
+}
+
+.score-box {
+    display: none;
+    margin-top: 20px;
+    padding: 16px 20px;
+    background: #eef7fa;
+    border: 1px solid #4d9ab9;
+    border-radius: 6px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #2c5e73;
+}
+
+.score-box.show {
+    display: block;
+}
+
 /* PAGE SECTIONS */
 .page-section {
     display: none;
@@ -302,8 +418,13 @@ body {
         font-size: 18px;
     }
 
-    .content p {
+    .content p, .question-title {
         font-size: 15px;
+    }
+
+    .quiz-option {
+        font-size: 14px;
+        padding: 8px 10px;
     }
 
     .content ul {
@@ -445,111 +566,154 @@ body {
         </section>
 
         <!-- PRETEST -->
-   <section id="pretest" class="page-section">
+        <section id="pretest" class="page-section">
 
-    <h1>Pretest</h1>
+            <h1>Pretest</h1>
 
-    <h2>Test Your Knowledge</h2>
+            <h2>Test Your Knowledge</h2>
 
-    <p><b>1. Which unit is used for the chromatic dispersion parameter?</b></p>
-    <p>a) ps/km</p>
-    <p>b) ps/(nm·km)</p>
-    <p>c) nm/ps</p>
-    <p>d) dB/km</p>
-    <p><b>Correct Answer: b) ps/(nm·km)</b></p>
-    <p><b>Reason:</b> Chromatic dispersion is measured in picoseconds per nanometre per kilometre of fiber. It represents pulse broadening for a given wavelength range and fiber length.</p>
+            <form id="pretest-form">
 
-    <hr>
+                <!-- Q1 -->
+                <div class="quiz-question" data-answer="b">
+                    <div class="question-title">1. Which unit is used for the chromatic dispersion parameter?</div>
+                    <label class="quiz-option"><input type="radio" name="pre_q1" value="a"> a) ps/km</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q1" value="b"> b) ps/(nm·km)</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q1" value="c"> c) nm/ps</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q1" value="d"> d) dB/km</label>
+                    <div class="explanation">
+                        <strong>Correct Answer: b) ps/(nm·km)</strong><br>
+                        <strong>Reason:</strong> Chromatic dispersion is measured in picoseconds per nanometre per kilometre of fiber. It represents pulse broadening for a given wavelength range and fiber length.
+                    </div>
+                </div>
 
-    <p><b>2. What does dispersion do to a light pulse in an optical fiber?</b></p>
-    <p>a) Makes it narrower</p>
-    <p>b) Increases its amplitude</p>
-    <p>c) Broadens it in time</p>
-    <p>d) Changes its colour permanently</p>
-    <p><b>Correct Answer: c) Broadens it in time</b></p>
-    <p><b>Reason:</b> Different wavelength components travel at different group velocities, causing the optical pulse to spread out over time.</p>
+                <!-- Q2 -->
+                <div class="quiz-question" data-answer="c">
+                    <div class="question-title">2. What does dispersion do to a light pulse in an optical fiber?</div>
+                    <label class="quiz-option"><input type="radio" name="pre_q2" value="a"> a) Makes it narrower</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q2" value="b"> b) Increases its amplitude</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q2" value="c"> c) Broadens it in time</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q2" value="d"> d) Changes its colour permanently</label>
+                    <div class="explanation">
+                        <strong>Correct Answer: c) Broadens it in time</strong><br>
+                        <strong>Reason:</strong> Different wavelength components travel at different group velocities, causing the optical pulse to spread out over time.
+                    </div>
+                </div>
 
-    <hr>
+                <!-- Q3 -->
+                <div class="quiz-question" data-answer="b">
+                    <div class="question-title">3. What is the main cause of Polarization Mode Dispersion (PMD)?</div>
+                    <label class="quiz-option"><input type="radio" name="pre_q3" value="a"> a) Different wavelengths travelling at different speeds</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q3" value="b"> b) Two polarization modes travelling at different speeds</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q3" value="c"> c) Absorption in the glass</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q3" value="d"> d) Bending loss only</label>
+                    <div class="explanation">
+                        <strong>Correct Answer: b) Two polarization modes travelling at different speeds</strong><br>
+                        <strong>Reason:</strong> Fiber birefringence causes two orthogonal polarization modes to travel at different speeds, resulting in a difference in their arrival times.
+                    </div>
+                </div>
 
-    <p><b>3. What is the main cause of Polarization Mode Dispersion (PMD)?</b></p>
-    <p>a) Different wavelengths travelling at different speeds</p>
-    <p>b) Two polarization modes travelling at different speeds</p>
-    <p>c) Absorption in the glass</p>
-    <p>d) Bending loss only</p>
-    <p><b>Correct Answer: b) Two polarization modes travelling at different speeds</b></p>
-    <p><b>Reason:</b> Fiber birefringence causes two orthogonal polarization modes to travel at different speeds, resulting in a difference in their arrival times.</p>
+                <!-- Q4 -->
+                <div class="quiz-question" data-answer="c">
+                    <div class="question-title">4. What is the approximate chromatic dispersion of standard single-mode fiber at 1550 nm?</div>
+                    <label class="quiz-option"><input type="radio" name="pre_q4" value="a"> a) 0 ps/(nm·km)</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q4" value="b"> b) 1.7 ps/(nm·km)</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q4" value="c"> c) 17 ps/(nm·km)</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q4" value="d"> d) 170 ps/(nm·km)</label>
+                    <div class="explanation">
+                        <strong>Correct Answer: c) 17 ps/(nm·km)</strong><br>
+                        <strong>Reason:</strong> Standard single-mode optical fiber typically has chromatic dispersion around 17 ps/(nm·km) at 1550 nm.
+                    </div>
+                </div>
 
-    <hr>
+                <!-- Q5 -->
+                <div class="quiz-question" data-answer="a">
+                    <div class="question-title">5. Pulse broadening due to chromatic dispersion increases with:</div>
+                    <label class="quiz-option"><input type="radio" name="pre_q5" value="a"> a) Fiber length</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q5" value="b"> b) Fiber colour</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q5" value="c"> c) Receiver size</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q5" value="d"> d) None of these</label>
+                    <div class="explanation">
+                        <strong>Correct Answer: a) Fiber length</strong><br>
+                        <strong>Reason:</strong> Pulse broadening is given by Δτ = |D| × L × Δλ. Therefore, increasing fiber length increases pulse broadening.
+                    </div>
+                </div>
 
-    <p><b>4. What is the approximate chromatic dispersion of standard single-mode fiber at 1550 nm?</b></p>
-    <p>a) 0 ps/(nm·km)</p>
-    <p>b) 1.7 ps/(nm·km)</p>
-    <p>c) 17 ps/(nm·km)</p>
-    <p>d) 170 ps/(nm·km)</p>
-    <p><b>Correct Answer: c) 17 ps/(nm·km)</b></p>
-    <p><b>Reason:</b> Standard single-mode optical fiber typically has chromatic dispersion around 17 ps/(nm·km) at 1550 nm.</p>
+                <!-- Q6 -->
+                <div class="quiz-question" data-answer="b">
+                    <div class="question-title">6. Which are the two main types of chromatic dispersion?</div>
+                    <label class="quiz-option"><input type="radio" name="pre_q6" value="a"> a) Modal and polarization dispersion</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q6" value="b"> b) Material and waveguide dispersion</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q6" value="c"> c) Reflection and absorption dispersion</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q6" value="d"> d) Attenuation and scattering dispersion</label>
+                    <div class="explanation">
+                        <strong>Correct Answer: b) Material and waveguide dispersion</strong><br>
+                        <strong>Reason:</strong> Material dispersion occurs because the refractive index changes with wavelength, while waveguide dispersion occurs because light propagation depends on the fiber structure.
+                    </div>
+                </div>
 
-    <hr>
+                <!-- Q7 -->
+                <div class="quiz-question" data-answer="a">
+                    <div class="question-title">7. What is the main cause of material dispersion?</div>
+                    <label class="quiz-option"><input type="radio" name="pre_q7" value="a"> a) Variation in refractive index with wavelength</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q7" value="b"> b) Variation in fiber length</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q7" value="c"> c) Bending of optical fiber</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q7" value="d"> d) Change in optical power</label>
+                    <div class="explanation">
+                        <strong>Correct Answer: a) Variation in refractive index with wavelength</strong><br>
+                        <strong>Reason:</strong> The refractive index of the fiber material changes with wavelength, causing different wavelength components to travel at different group velocities.
+                    </div>
+                </div>
 
-    <p><b>5. Pulse broadening due to chromatic dispersion increases with:</b></p>
-    <p>a) Fiber length</p>
-    <p>b) Fiber colour</p>
-    <p>c) Receiver size</p>
-    <p>d) None of these</p>
-    <p><b>Correct Answer: a) Fiber length</b></p>
-    <p><b>Reason:</b> Pulse broadening is given by Δτ = |D| × L × Δλ. Therefore, increasing fiber length increases pulse broadening.</p>
+                <!-- Q8 -->
+                <div class="quiz-question" data-answer="b">
+                    <div class="question-title">8. Which wavelength is approximately the zero-dispersion wavelength of standard single-mode fiber?</div>
+                    <label class="quiz-option"><input type="radio" name="pre_q8" value="a"> a) 850 nm</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q8" value="b"> b) 1310 nm</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q8" value="c"> c) 1550 nm</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q8" value="d"> d) 1625 nm</label>
+                    <div class="explanation">
+                        <strong>Correct Answer: b) 1310 nm</strong><br>
+                        <strong>Reason:</strong> Standard single-mode fiber has a zero-dispersion wavelength near 1310 nm, where its total chromatic dispersion is approximately zero.
+                    </div>
+                </div>
 
-    <hr>
+                <!-- Q9 -->
+                <div class="quiz-question" data-answer="c">
+                    <div class="question-title">9. How does PMD affect optical communication?</div>
+                    <label class="quiz-option"><input type="radio" name="pre_q9" value="a"> a) It increases transmission speed</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q9" value="b"> b) It reduces pulse spreading</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q9" value="c"> c) It causes pulse distortion and signal degradation</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q9" value="d"> d) It eliminates attenuation</label>
+                    <div class="explanation">
+                        <strong>Correct Answer: c) It causes pulse distortion and signal degradation</strong><br>
+                        <strong>Reason:</strong> PMD causes different polarization components to arrive at different times, resulting in pulse distortion and possible bit errors.
+                    </div>
+                </div>
 
-    <p><b>6. Which are the two main types of chromatic dispersion?</b></p>
-    <p>a) Modal and polarization dispersion</p>
-    <p>b) Material and waveguide dispersion</p>
-    <p>c) Reflection and absorption dispersion</p>
-    <p>d) Attenuation and scattering dispersion</p>
-    <p><b>Correct Answer: b) Material and waveguide dispersion</b></p>
-    <p><b>Reason:</b> Material dispersion occurs because the refractive index changes with wavelength, while waveguide dispersion occurs because light propagation depends on the fiber structure.</p>
+                <!-- Q10 -->
+                <div class="quiz-question" data-answer="a">
+                    <div class="question-title">10. Which technique can be used to compensate for chromatic dispersion?</div>
+                    <label class="quiz-option"><input type="radio" name="pre_q10" value="a"> a) Dispersion-compensating fiber (DCF)</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q10" value="b"> b) Optical power amplifier only</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q10" value="c"> c) Electrical switch</label>
+                    <label class="quiz-option"><input type="radio" name="pre_q10" value="d"> d) Photodetector replacement</label>
+                    <div class="explanation">
+                        <strong>Correct Answer: a) Dispersion-compensating fiber (DCF)</strong><br>
+                        <strong>Reason:</strong> Dispersion-compensating fiber has opposite dispersion characteristics and can reduce the accumulated chromatic dispersion in an optical communication system.
+                    </div>
+                </div>
 
-    <hr>
+                <div class="quiz-actions">
+                    <button type="button" class="quiz-btn submit-btn" onclick="submitQuiz('pretest-form', 'pretest-score')">Submit Pretest</button>
+                    <button type="button" class="quiz-btn reset-btn" onclick="resetQuiz('pretest-form', 'pretest-score')">Reset</button>
+                </div>
 
-    <p><b>7. What is the main cause of material dispersion?</b></p>
-    <p>a) Variation in refractive index with wavelength</p>
-    <p>b) Variation in fiber length</p>
-    <p>c) Bending of optical fiber</p>
-    <p>d) Change in optical power</p>
-    <p><b>Correct Answer: a) Variation in refractive index with wavelength</b></p>
-    <p><b>Reason:</b> The refractive index of the fiber material changes with wavelength, causing different wavelength components to travel at different group velocities.</p>
+                <div id="pretest-score" class="score-box"></div>
 
-    <hr>
+            </form>
 
-    <p><b>8. Which wavelength is approximately the zero-dispersion wavelength of standard single-mode fiber?</b></p>
-    <p>a) 850 nm</p>
-    <p>b) 1310 nm</p>
-    <p>c) 1550 nm</p>
-    <p>d) 1625 nm</p>
-    <p><b>Correct Answer: b) 1310 nm</b></p>
-    <p><b>Reason:</b> Standard single-mode fiber has a zero-dispersion wavelength near 1310 nm, where its total chromatic dispersion is approximately zero.</p>
-
-    <hr>
-
-    <p><b>9. How does PMD affect optical communication?</b></p>
-    <p>a) It increases transmission speed</p>
-    <p>b) It reduces pulse spreading</p>
-    <p>c) It causes pulse distortion and signal degradation</p>
-    <p>d) It eliminates attenuation</p>
-    <p><b>Correct Answer: c) It causes pulse distortion and signal degradation</b></p>
-    <p><b>Reason:</b> PMD causes different polarization components to arrive at different times, resulting in pulse distortion and possible bit errors.</p>
-
-    <hr>
-
-    <p><b>10. Which technique can be used to compensate for chromatic dispersion?</b></p>
-    <p>a) Dispersion-compensating fiber (DCF)</p>
-    <p>b) Optical power amplifier only</p>
-    <p>c) Electrical switch</p>
-    <p>d) Photodetector replacement</p>
-    <p><b>Correct Answer: a) Dispersion-compensating fiber (DCF)</b></p>
-    <p><b>Reason:</b> Dispersion-compensating fiber has opposite dispersion characteristics and can reduce the accumulated chromatic dispersion in an optical communication system.</p>
-
-</section>
+        </section>
 
         <!-- PROCEDURE -->
         <section id="procedure" class="page-section">
@@ -589,181 +753,224 @@ body {
         </section>
 
         <!-- POSTTEST -->
-     <section id="posttest" class="page-section">
+        <section id="posttest" class="page-section">
 
-    <h1>Posttest</h1>
+            <h1>Posttest</h1>
 
-    <h2>Evaluate Your Understanding</h2>
+            <h2>Evaluate Your Understanding</h2>
 
-    <p>
-        Answer the questions after completing the experiment.
-    </p>
+            <p>
+                Answer the questions after completing the experiment.
+            </p>
 
-    <p><b>1. What is the relationship between group velocity and chromatic dispersion?</b></p>
-    <p>a) Group velocity is constant for all wavelengths</p>
-    <p>b) Group velocity changes with wavelength</p>
-    <p>c) Group velocity depends only on optical power</p>
-    <p>d) Group velocity is always zero</p>
-    <p><b>Correct Answer: b) Group velocity changes with wavelength</b></p>
-    <p><b>Reason:</b> Group velocity changes with wavelength, causing different wavelength components to travel at different speeds and resulting in pulse broadening.</p>
+            <form id="posttest-form">
 
-    <hr>
+                <!-- Q1 -->
+                <div class="quiz-question" data-answer="b">
+                    <div class="question-title">1. What is the relationship between group velocity and chromatic dispersion?</div>
+                    <label class="quiz-option"><input type="radio" name="post_q1" value="a"> a) Group velocity is constant for all wavelengths</label>
+                    <label class="quiz-option"><input type="radio" name="post_q1" value="b"> b) Group velocity changes with wavelength</label>
+                    <label class="quiz-option"><input type="radio" name="post_q1" value="c"> c) Group velocity depends only on optical power</label>
+                    <label class="quiz-option"><input type="radio" name="post_q1" value="d"> d) Group velocity is always zero</label>
+                    <div class="explanation">
+                        <strong>Correct Answer: b) Group velocity changes with wavelength</strong><br>
+                        <strong>Reason:</strong> Group velocity changes with wavelength, causing different wavelength components to travel at different speeds and resulting in pulse broadening.
+                    </div>
+                </div>
 
-    <p><b>2. Which phenomenon is responsible for pulse spreading in an optical fiber?</b></p>
-    <p>a) Dispersion</p>
-    <p>b) Reflection</p>
-    <p>c) Amplification</p>
-    <p>d) Detection</p>
-    <p><b>Correct Answer: a) Dispersion</b></p>
-    <p><b>Reason:</b> Dispersion causes different components of an optical pulse to travel at different velocities, resulting in pulse spreading over time.</p>
+                <!-- Q2 -->
+                <div class="quiz-question" data-answer="a">
+                    <div class="question-title">2. Which phenomenon is responsible for pulse spreading in an optical fiber?</div>
+                    <label class="quiz-option"><input type="radio" name="post_q2" value="a"> a) Dispersion</label>
+                    <label class="quiz-option"><input type="radio" name="post_q2" value="b"> b) Reflection</label>
+                    <label class="quiz-option"><input type="radio" name="post_q2" value="c"> c) Amplification</label>
+                    <label class="quiz-option"><input type="radio" name="post_q2" value="d"> d) Detection</label>
+                    <div class="explanation">
+                        <strong>Correct Answer: a) Dispersion</strong><br>
+                        <strong>Reason:</strong> Dispersion causes different components of an optical pulse to travel at different velocities, resulting in pulse spreading over time.
+                    </div>
+                </div>
 
-    <hr>
+                <!-- Q3 -->
+                <div class="quiz-question" data-answer="b">
+                    <div class="question-title">3. What is the meaning of birefringence in optical fibers?</div>
+                    <label class="quiz-option"><input type="radio" name="post_q3" value="a"> a) Equal refractive index in all directions</label>
+                    <label class="quiz-option"><input type="radio" name="post_q3" value="b"> b) Different refractive indices for different polarization directions</label>
+                    <label class="quiz-option"><input type="radio" name="post_q3" value="c"> c) Complete absorption of light</label>
+                    <label class="quiz-option"><input type="radio" name="post_q3" value="d"> d) Reduction in optical frequency</label>
+                    <div class="explanation">
+                        <strong>Correct Answer: b) Different refractive indices for different polarization directions</strong><br>
+                        <strong>Reason:</strong> Birefringence occurs when light experiences different refractive indices depending on its polarization direction. It is a major cause of PMD.
+                    </div>
+                </div>
 
-    <p><b>3. What is the meaning of birefringence in optical fibers?</b></p>
-    <p>a) Equal refractive index in all directions</p>
-    <p>b) Different refractive indices for different polarization directions</p>
-    <p>c) Complete absorption of light</p>
-    <p>d) Reduction in optical frequency</p>
-    <p><b>Correct Answer: b) Different refractive indices for different polarization directions</b></p>
-    <p><b>Reason:</b> Birefringence occurs when light experiences different refractive indices depending on its polarization direction. It is a major cause of PMD.</p>
+                <!-- Q4 -->
+                <div class="quiz-question" data-answer="a">
+                    <div class="question-title">4. Which factor can increase polarization mode dispersion in an optical fiber?</div>
+                    <label class="quiz-option"><input type="radio" name="post_q4" value="a"> a) Mechanical stress</label>
+                    <label class="quiz-option"><input type="radio" name="post_q4" value="b"> b) Perfect fiber symmetry</label>
+                    <label class="quiz-option"><input type="radio" name="post_q4" value="c"> c) Absence of birefringence</label>
+                    <label class="quiz-option"><input type="radio" name="post_q4" value="d"> d) Zero polarization delay</label>
+                    <div class="explanation">
+                        <strong>Correct Answer: a) Mechanical stress</strong><br>
+                        <strong>Reason:</strong> Mechanical stress can change the refractive properties of the fiber and increase birefringence, causing different polarization modes to travel at different speeds.
+                    </div>
+                </div>
 
-    <hr>
+                <!-- Q5 -->
+                <div class="quiz-question" data-answer="b">
+                    <div class="question-title">5. What is Differential Group Delay (DGD)?</div>
+                    <label class="quiz-option"><input type="radio" name="post_q5" value="a"> a) Difference in optical power</label>
+                    <label class="quiz-option"><input type="radio" name="post_q5" value="b"> b) Difference in arrival times of two polarization modes</label>
+                    <label class="quiz-option"><input type="radio" name="post_q5" value="c"> c) Difference in fiber diameter</label>
+                    <label class="quiz-option"><input type="radio" name="post_q5" value="d"> d) Difference in signal frequency</label>
+                    <div class="explanation">
+                        <strong>Correct Answer: b) Difference in arrival times of two polarization modes</strong><br>
+                        <strong>Reason:</strong> DGD is the time difference between two principal polarization modes travelling through an optical fiber. It is an important parameter used to characterize PMD.
+                    </div>
+                </div>
 
-    <p><b>4. Which factor can increase polarization mode dispersion in an optical fiber?</b></p>
-    <p>a) Mechanical stress</p>
-    <p>b) Perfect fiber symmetry</p>
-    <p>c) Absence of birefringence</p>
-    <p>d) Zero polarization delay</p>
-    <p><b>Correct Answer: a) Mechanical stress</b></p>
-    <p><b>Reason:</b> Mechanical stress can change the refractive properties of the fiber and increase birefringence, causing different polarization modes to travel at different speeds.</p>
+                <!-- Q6 -->
+                <div class="quiz-question" data-answer="c">
+                    <div class="question-title">6. Which type of fiber is generally not affected by modal dispersion?</div>
+                    <label class="quiz-option"><input type="radio" name="post_q6" value="a"> a) Multimode step-index fiber</label>
+                    <label class="quiz-option"><input type="radio" name="post_q6" value="b"> b) Multimode graded-index fiber</label>
+                    <label class="quiz-option"><input type="radio" name="post_q6" value="c"> c) Single-mode fiber</label>
+                    <label class="quiz-option"><input type="radio" name="post_q6" value="d"> d) Plastic multimode fiber</label>
+                    <div class="explanation">
+                        <strong>Correct Answer: c) Single-mode fiber</strong><br>
+                        <strong>Reason:</strong> Single-mode fiber supports only one spatial propagation mode, so intermodal dispersion is practically eliminated.
+                    </div>
+                </div>
 
-    <hr>
+                <!-- Q7 -->
+                <div class="quiz-question" data-answer="b">
+                    <div class="question-title">7. What is the main purpose of dispersion compensation?</div>
+                    <label class="quiz-option"><input type="radio" name="post_q7" value="a"> a) To increase fiber attenuation</label>
+                    <label class="quiz-option"><input type="radio" name="post_q7" value="b"> b) To reduce pulse broadening</label>
+                    <label class="quiz-option"><input type="radio" name="post_q7" value="c"> c) To increase signal reflection</label>
+                    <label class="quiz-option"><input type="radio" name="post_q7" value="d"> d) To absorb optical signals</label>
+                    <div class="explanation">
+                        <strong>Correct Answer: b) To reduce pulse broadening</strong><br>
+                        <strong>Reason:</strong> Dispersion compensation reduces accumulated pulse spreading and helps maintain signal quality during long-distance optical communication.
+                    </div>
+                </div>
 
-    <p><b>5. What is Differential Group Delay (DGD)?</b></p>
-    <p>a) Difference in optical power</p>
-    <p>b) Difference in arrival times of two polarization modes</p>
-    <p>c) Difference in fiber diameter</p>
-    <p>d) Difference in signal frequency</p>
-    <p><b>Correct Answer: b) Difference in arrival times of two polarization modes</b></p>
-    <p><b>Reason:</b> DGD is the time difference between two principal polarization modes travelling through an optical fiber. It is an important parameter used to characterize PMD.</p>
+                <!-- Q8 -->
+                <div class="quiz-question" data-answer="a">
+                    <div class="question-title">8. Which mathematical expression represents chromatic pulse broadening approximately?</div>
+                    <label class="quiz-option"><input type="radio" name="post_q8" value="a"> a) Δτ = D × L × Δλ</label>
+                    <label class="quiz-option"><input type="radio" name="post_q8" value="b"> b) Δτ = D / L</label>
+                    <label class="quiz-option"><input type="radio" name="post_q8" value="c"> c) Δτ = L / D</label>
+                    <label class="quiz-option"><input type="radio" name="post_q8" value="d"> d) Δτ = D + L</label>
+                    <div class="explanation">
+                        <strong>Correct Answer: a) Δτ = D × L × Δλ</strong><br>
+                        <strong>Reason:</strong> Chromatic pulse broadening is approximately the product of the dispersion parameter (D), fiber length (L), and source spectral width (Δλ). Its magnitude is given by Δτ = |D| × L × Δλ.
+                    </div>
+                </div>
 
-    <hr>
+                <!-- Q9 -->
+                <div class="quiz-question" data-answer="b">
+                    <div class="question-title">9. Why is PMD particularly important in high-speed optical communication systems?</div>
+                    <label class="quiz-option"><input type="radio" name="post_q9" value="a"> a) It increases fiber diameter</label>
+                    <label class="quiz-option"><input type="radio" name="post_q9" value="b"> b) It causes signal distortion due to polarization-dependent delays</label>
+                    <label class="quiz-option"><input type="radio" name="post_q9" value="c"> c) It increases the wavelength of light</label>
+                    <label class="quiz-option"><input type="radio" name="post_q9" value="d"> d) It eliminates optical losses</label>
+                    <div class="explanation">
+                        <strong>Correct Answer: b) It causes signal distortion due to polarization-dependent delays</strong><br>
+                        <strong>Reason:</strong> In high-speed systems, even small differences in arrival times between polarization modes can distort optical pulses and cause bit errors.
+                    </div>
+                </div>
 
-    <p><b>6. Which type of fiber is generally not affected by modal dispersion?</b></p>
-    <p>a) Multimode step-index fiber</p>
-    <p>b) Multimode graded-index fiber</p>
-    <p>c) Single-mode fiber</p>
-    <p>d) Plastic multimode fiber</p>
-    <p><b>Correct Answer: c) Single-mode fiber</b></p>
-    <p><b>Reason:</b> Single-mode fiber supports only one spatial propagation mode, so intermodal dispersion is practically eliminated.</p>
+                <!-- Q10 -->
+                <div class="quiz-question" data-answer="b">
+                    <div class="question-title">10. Which parameter is commonly used to describe the average PMD performance of an optical fiber?</div>
+                    <label class="quiz-option"><input type="radio" name="post_q10" value="a"> a) dB/km</label>
+                    <label class="quiz-option"><input type="radio" name="post_q10" value="b"> b) ps/√km</label>
+                    <label class="quiz-option"><input type="radio" name="post_q10" value="c"> c) nm/km</label>
+                    <label class="quiz-option"><input type="radio" name="post_q10" value="d"> d) GHz/km</label>
+                    <div class="explanation">
+                        <strong>Correct Answer: b) ps/√km</strong><br>
+                        <strong>Reason:</strong> The PMD coefficient is commonly expressed in picoseconds per square root of kilometer (ps/√km), describing the statistical PMD performance of an optical fiber.
+                    </div>
+                </div>
 
-    <hr>
+                <div class="quiz-actions">
+                    <button type="button" class="quiz-btn submit-btn" onclick="submitQuiz('posttest-form', 'posttest-score')">Submit Posttest</button>
+                    <button type="button" class="quiz-btn reset-btn" onclick="resetQuiz('posttest-form', 'posttest-score')">Reset</button>
+                </div>
 
-    <p><b>7. What is the main purpose of dispersion compensation?</b></p>
-    <p>a) To increase fiber attenuation</p>
-    <p>b) To reduce pulse broadening</p>
-    <p>c) To increase signal reflection</p>
-    <p>d) To absorb optical signals</p>
-    <p><b>Correct Answer: b) To reduce pulse broadening</b></p>
-    <p><b>Reason:</b> Dispersion compensation reduces accumulated pulse spreading and helps maintain signal quality during long-distance optical communication.</p>
+                <div id="posttest-score" class="score-box"></div>
 
-    <hr>
+            </form>
 
-    <p><b>8. Which mathematical expression represents chromatic pulse broadening approximately?</b></p>
-    <p>a) Δτ = D × L × Δλ</p>
-    <p>b) Δτ = D / L</p>
-    <p>c) Δτ = L / D</p>
-    <p>d) Δτ = D + L</p>
-    <p><b>Correct Answer: a) Δτ = D × L × Δλ</b></p>
-    <p><b>Reason:</b> Chromatic pulse broadening is approximately the product of the dispersion parameter (D), fiber length (L), and source spectral width (Δλ). Its magnitude is given by Δτ = |D| × L × Δλ.</p>
-
-    <hr>
-
-    <p><b>9. Why is PMD particularly important in high-speed optical communication systems?</b></p>
-    <p>a) It increases fiber diameter</p>
-    <p>b) It causes signal distortion due to polarization-dependent delays</p>
-    <p>c) It increases the wavelength of light</p>
-    <p>d) It eliminates optical losses</p>
-    <p><b>Correct Answer: b) It causes signal distortion due to polarization-dependent delays</b></p>
-    <p><b>Reason:</b> In high-speed systems, even small differences in arrival times between polarization modes can distort optical pulses and cause bit errors.</p>
-
-    <hr>
-
-    <p><b>10. Which parameter is commonly used to describe the average PMD performance of an optical fiber?</b></p>
-    <p>a) dB/km</p>
-    <p>b) ps/√km</p>
-    <p>c) nm/km</p>
-    <p>d) GHz/km</p>
-    <p><b>Correct Answer: b) ps/√km</b></p>
-    <p><b>Reason:</b> The PMD coefficient is commonly expressed in picoseconds per square root of kilometer (ps/√km), describing the statistical PMD performance of an optical fiber.</p>
-
-</section>
+        </section>
 
         <!-- REFERENCES -->
-  <section id="references" class="page-section">
+        <section id="references" class="page-section">
 
-    <h1>References</h1>
+            <h1>References</h1>
 
-    <h2>Reference Books</h2>
+            <h2>Reference Books</h2>
 
-    <ul>
-        <li>Fiber-Optic Communication Systems – Govind P. Agrawal, Fifth Edition</li>
-        <li>Optical Fiber Communications – Gerd Keiser, Fifth Edition</li>
-    </ul>
+            <ul>
+                <li>Fiber-Optic Communication Systems – Govind P. Agrawal, Fifth Edition</li>
+                <li>Optical Fiber Communications – Gerd Keiser, Fifth Edition</li>
+            </ul>
 
-    <h2>Online Study Materials</h2>
+            <h2>Online Study Materials</h2>
 
-    <ul>
-        <li>
-            Chromatic Dispersion in Optical Fibers –
-            <a href="https://www.rp-photonics.com/chromatic_dispersion.html" target="_blank">
-                RP Photonics
-            </a>
-        </li>
+            <ul>
+                <li>
+                    Chromatic Dispersion in Optical Fibers –
+                    <a href="https://www.rp-photonics.com/chromatic_dispersion.html" target="_blank">
+                        RP Photonics
+                    </a>
+                </li>
 
-        <li>
-            Polarization Mode Dispersion (PMD) –
-            <a href="https://www.rp-photonics.com/polarization_mode_dispersion.html" target="_blank">
-                RP Photonics
-            </a>
-        </li>
+                <li>
+                    Polarization Mode Dispersion (PMD) –
+                    <a href="https://www.rp-photonics.com/polarization_mode_dispersion.html" target="_blank">
+                        RP Photonics
+                    </a>
+                </li>
 
-        <li>
-            Dispersion in Optical Fibers –
-            <a href="https://www.rp-photonics.com/dispersion.html" target="_blank">
-                RP Photonics
-            </a>
-        </li>
+                <li>
+                    Dispersion in Optical Fibers –
+                    <a href="https://www.rp-photonics.com/dispersion.html" target="_blank">
+                        RP Photonics
+                    </a>
+                </li>
 
-        <li>
-            Waveguide Dispersion –
-            <a href="https://www.rp-photonics.com/waveguide_dispersion.html" target="_blank">
-                RP Photonics
-            </a>
-        </li>
-    </ul>
+                <li>
+                    Waveguide Dispersion –
+                    <a href="https://www.rp-photonics.com/waveguide_dispersion.html" target="_blank">
+                        RP Photonics
+                    </a>
+                </li>
+            </ul>
 
-    <h2>Learning Outcomes</h2>
+            <h2>Learning Outcomes</h2>
 
-    <ul>
-        <li>Understand chromatic dispersion in optical fibers.</li>
-        <li>Explain material and waveguide dispersion.</li>
-        <li>Understand the causes of polarization mode dispersion.</li>
-        <li>Explain Differential Group Delay (DGD).</li>
-        <li>Identify the effects of dispersion on optical pulse propagation.</li>
-        <li>Understand dispersion compensation techniques.</li>
-        <li>Analyze chromatic dispersion and PMD in optical communication systems.</li>
-    </ul>
+            <ul>
+                <li>Understand chromatic dispersion in optical fibers.</li>
+                <li>Explain material and waveguide dispersion.</li>
+                <li>Understand the causes of polarization mode dispersion.</li>
+                <li>Explain Differential Group Delay (DGD).</li>
+                <li>Identify the effects of dispersion on optical pulse propagation.</li>
+                <li>Understand dispersion compensation techniques.</li>
+                <li>Analyze chromatic dispersion and PMD in optical communication systems.</li>
+            </ul>
 
-    <h2>Experiment Information</h2>
+            <h2>Experiment Information</h2>
 
-    <ul>
-        <li>Experiment Title: Chromatic Dispersion and PMD Effects</li>
-        <li>Subject: Optical Fiber Communication</li>
-        <li>Experiment Type: Virtual Lab Simulation</li>
-    </ul>
+            <ul>
+                <li>Experiment Title: Chromatic Dispersion and PMD Effects</li>
+                <li>Subject: Optical Fiber Communication</li>
+                <li>Experiment Type: Virtual Lab Simulation</li>
+            </ul>
 
-</section>
+        </section>
 
         <!-- FEEDBACK -->
         <section id="feedback" class="page-section">
@@ -790,7 +997,6 @@ body {
 <script>
 
 /* PAGE NAVIGATION */
-
 function showPage(pageId, element) {
 
     document.querySelectorAll('.page-section').forEach(page => {
@@ -817,13 +1023,72 @@ function showPage(pageId, element) {
 }
 
 /* SIDEBAR TOGGLE */
-
 function toggleSidebar() {
 
     const container = document.getElementById('mainContainer');
-
     container.classList.toggle('sidebar-hidden');
 
+}
+
+/* QUIZ EVALUATION */
+function submitQuiz(formId, scoreBoxId) {
+    const form = document.getElementById(formId);
+    const questions = form.querySelectorAll('.quiz-question');
+    let score = 0;
+
+    questions.forEach((question) => {
+        const correctAnswer = question.getAttribute('data-answer');
+        const options = question.querySelectorAll('.quiz-option');
+        const selectedInput = question.querySelector('input[type="radio"]:checked');
+        const explanation = question.querySelector('.explanation');
+
+        // Reset previous styling
+        options.forEach(opt => {
+            opt.classList.remove('correct', 'incorrect');
+        });
+
+        // Highlight correct option
+        options.forEach(opt => {
+            const input = opt.querySelector('input');
+            if (input.value === correctAnswer) {
+                opt.classList.add('correct');
+            }
+        });
+
+        // Check user selection
+        if (selectedInput) {
+            if (selectedInput.value === correctAnswer) {
+                score++;
+            } else {
+                selectedInput.parentElement.classList.add('incorrect');
+            }
+        }
+
+        // Reveal explanation
+        explanation.classList.add('show');
+    });
+
+    const scoreBox = document.getElementById(scoreBoxId);
+    scoreBox.textContent = `Your Score: ${score} / ${questions.length}`;
+    scoreBox.classList.add('show');
+}
+
+/* QUIZ RESET */
+function resetQuiz(formId, scoreBoxId) {
+    const form = document.getElementById(formId);
+    form.reset();
+
+    form.querySelectorAll('.quiz-option').forEach(opt => {
+        opt.classList.remove('correct', 'incorrect');
+    });
+
+    form.querySelectorAll('.explanation').forEach(exp => {
+        exp.classList.remove('show');
+    });
+
+    const scoreBox = document.getElementById(scoreBoxId);
+    scoreBox.classList.remove('show');
+    scoreBox.textContent = '';
 }
 
 </script>
